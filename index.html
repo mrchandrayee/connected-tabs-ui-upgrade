@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium connected tabs with animated gooey active indicator.">
+<title>Connected Tabs UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>CONNECTED TABS UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="demo-section">
+    <h2>BASIC CONNECTED TABS</h2>
+    <div class="basic-card">
+      <div class="basic-tab-nav" role="tablist" aria-label="Basic tabs">
+        <button class="basic-tab" role="tab" aria-selected="false" aria-controls="basic-overview" data-tab="overview"><span class="tab-icon">▦</span>Overview</button>
+        <button class="basic-tab active" role="tab" aria-selected="true" aria-controls="basic-details" data-tab="details"><span class="tab-icon">▦</span>Details</button>
+        <button class="basic-tab" role="tab" aria-selected="false" aria-controls="basic-activity" data-tab="activity"><span class="tab-icon">▥</span>Activity</button>
+      </div>
+      <div class="basic-panels">
+        <article class="basic-panel" id="basic-overview" role="tabpanel" hidden><div class="panel-icon orange">♧</div><div><h3>Basic Overview</h3><p>Simple and clean tab design with minimal style.</p></div></article>
+        <article class="basic-panel" id="basic-details" role="tabpanel"><div class="panel-icon orange">▱</div><div><h3>Basic Details</h3><p>Explore more information with simple tabs.</p></div></article>
+        <article class="basic-panel" id="basic-activity" role="tabpanel" hidden><div class="panel-icon orange">▥</div><div><h3>Basic Activity</h3><p>Track updates and recent activity in one place.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section premium-section">
+    <h2>PREMIUM CONNECTED TABS</h2>
+    <div class="premium-card">
+      <svg class="gooey-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs><filter id="gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/></filter></defs>
+      </svg>
+      <div class="premium-tab-nav" role="tablist" aria-label="Premium tabs">
+        <div class="premium-indicator" aria-hidden="true"><div class="indicator-shape"></div><i class="indicator-blob left-blob"></i><i class="indicator-blob right-blob"></i></div>
+        <button class="premium-tab" role="tab" aria-selected="false" aria-controls="premium-overview" data-tab="overview"><span class="tab-icon">▦</span>Overview</button>
+        <button class="premium-tab active" role="tab" aria-selected="true" aria-controls="premium-details" data-tab="details"><span class="tab-icon">▦</span>Details</button>
+        <button class="premium-tab" role="tab" aria-selected="false" aria-controls="premium-activity" data-tab="activity"><span class="tab-icon">▥</span>Activity</button>
+      </div>
+      <div class="premium-panels">
+        <article class="premium-panel" id="premium-overview" role="tabpanel" hidden><div class="panel-icon mint">♧</div><div><h3>Premium Overview</h3><p>Enjoy smooth animations with a premium look.</p></div></article>
+        <article class="premium-panel" id="premium-details" role="tabpanel"><div class="panel-icon mint">▱</div><div><h3>Premium Details</h3><p>Discover an interactive and modern experience.</p></div></article>
+        <article class="premium-panel" id="premium-activity" role="tabpanel" hidden><div class="panel-icon mint">▥</div><div><h3>Premium Activity</h3><p>Experience beautiful animated tab transitions.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript source preview">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="premium-tabs"&gt;
+  &lt;svg class="gooey-svg"&gt;...&lt;/svg&gt;
+  &lt;div class="premium-tab-nav"&gt;
+    &lt;div class="premium-indicator"&gt;
+      &lt;div class="indicator-shape"&gt;&lt;/div&gt;
+      &lt;div class="indicator-blob left-blob"&gt;&lt;/div&gt;
+      &lt;div class="indicator-blob right-blob"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class="premium-tab active"
+      data-tab="overview"&gt;Overview&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-tab-content"&gt;
+    &lt;div class="premium-panel active"
+      id="premium-overview"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.premium-tab-nav {
+  background: linear-gradient(120deg,
+    #10d6a0 0%, #059669 50%, #047857 100%);
+}
+.premium-indicator { filter: url(#gooey); }
+.indicator-shape {
+  position: absolute; inset: 0;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+}
+.left-blob { left: -12px; }
+.right-blob { right: -12px; }</code></pre>
+    </article>
+    <article class="code-panel js-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header>
+      <pre><code>premiumTabs.forEach(item =&gt; item.classList.remove("active"));
+premiumPanels.forEach(panel =&gt; panel.classList.remove("active"));
+tab.classList.add("active");
+premiumIndicator.style.transform =
+  `translateX(${index * 100}%)`;</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
